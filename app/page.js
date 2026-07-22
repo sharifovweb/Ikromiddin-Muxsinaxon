@@ -103,6 +103,14 @@ export default function Page() {
           </div>
         </section>
 
+        <section className="section-photo">
+          <div className="inner">
+            <div className="photo-frame">
+              <img src="/hands-portrait.jpg" alt="Ikromiddin va Muxsinaxon" />
+            </div>
+          </div>
+        </section>
+
         <section className="quote-wrap">
           <div className="inner">
             <div className="quote-card">
@@ -322,6 +330,19 @@ export default function Page() {
             >
               Xaritada ochish
             </a>
+          </div>
+        </section>
+
+        <section className="section-photo">
+          <div className="inner">
+            <div className="divider">
+              <span className="line"></span>
+              <span className="orn">۞</span>
+              <span className="line"></span>
+            </div>
+            <div className="photo-frame wide">
+              <img src="/hands-wide.png" alt="Ikromiddin va Muxsinaxon" />
+            </div>
           </div>
         </section>
 
@@ -560,6 +581,28 @@ export default function Page() {
           font-size: 16px;
           color: var(--brown);
           margin-top: 4px;
+        }
+
+        .section-photo {
+          background: var(--cream-1);
+          padding: 10px 24px 60px;
+        }
+        .photo-frame {
+          position: relative;
+          border-radius: 16px;
+          overflow: hidden;
+          border: 1px solid rgba(201, 167, 82, 0.4);
+          box-shadow: 0 20px 45px rgba(44, 31, 20, 0.18);
+        }
+        .photo-frame img {
+          width: 100%;
+          display: block;
+        }
+        .photo-frame.wide {
+          max-width: 380px;
+          margin: 20px auto 0;
+          border-radius: 12px;
+          box-shadow: 0 12px 30px rgba(44, 31, 20, 0.12);
         }
 
         .quote-wrap {
