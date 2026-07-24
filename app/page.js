@@ -106,7 +106,7 @@ export default function Page() {
         <section className="section-photo">
           <div className="inner">
             <div className="photo-frame">
-              <img src="/hands-portrait.jpg" alt="Ikromiddin va Muxsinaxon" />
+              <img src="/couple-rings.jpg" alt="Ikromiddin va Muxsinaxon" />
             </div>
           </div>
         </section>
@@ -339,24 +339,6 @@ export default function Page() {
             >
               Xaritada ochish
             </a>
-          </div>
-        </section>
-
-        <section className="section-photo">
-          <div className="inner">
-            <div className="divider">
-              <span className="line"></span>
-              <span className="orn">۞</span>
-              <span className="line"></span>
-            </div>
-            <div className="photo-grid">
-              <div className="photo-frame">
-                <img src="/couple-rings.jpg" alt="Ikromiddin va Muxsinaxon" />
-              </div>
-              <div className="photo-frame">
-                <img src="/hands-wide.png" alt="Ikromiddin va Muxsinaxon" />
-              </div>
-            </div>
           </div>
         </section>
 
@@ -629,26 +611,6 @@ export default function Page() {
         .photo-frame img {
           width: 100%;
           display: block;
-        }
-        .photo-frame.wide {
-          max-width: 380px;
-          margin: 20px auto 0;
-          border-radius: 12px;
-          box-shadow: 0 12px 30px rgba(44, 31, 20, 0.12);
-        }
-        .photo-grid {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          gap: 12px;
-          margin-top: 20px;
-        }
-        .photo-grid .photo-frame {
-          aspect-ratio: 4 / 5;
-          border-radius: 10px;
-        }
-        .photo-grid .photo-frame img {
-          height: 100%;
-          object-fit: cover;
         }
 
         .quote-wrap {
