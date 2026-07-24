@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const HERO_TEXT = "Assalomu alaykum!";
-const WEDDING_DATE = new Date("2026-08-16T16:00:00");
+const WEDDING_DATE = new Date("2026-08-16T18:00:00");
 
 function pad(n) {
   return n.toString().padStart(2, "0");
@@ -55,13 +55,13 @@ export default function Page() {
 
       {open && (
         <button
-          className="mute-btn"
+          className={`mute-btn ${muted ? "is-muted" : ""}`}
           onClick={(e) => {
             e.stopPropagation();
             toggleMute();
           }}
         >
-          {muted ? "🔇" : "🔊"}
+          <img src="/waveform.png" alt={muted ? "Ovozni yoqish" : "Ovozni ochirish"} />
         </button>
       )}
 
@@ -122,12 +122,21 @@ export default function Page() {
               </div>
               <div className="quote-mark">❝</div>
               <p className="quote-text">
-                Va Uning belgilaridan biri — sizlar uchun o'zlaringizdan juftlar
-                yaratganidirki, ularga sukun toping. U oraliqlaringizga muhabbat va
-                rahmat qo'ydi.
+                Va sizlarga sokinlik topishingiz uchun o'zingizdan juftlar
+                yaratganligi va oralaringizda sevgi va marhamatni solib qo'ygani
+                (ham) Uning oyat-belgilaridandir. Albatta, bunda tafakkur
+                qiladigan qavmlar uchun oyat-belgilar bordir.
               </p>
               <div className="quote-mark">❞</div>
               <div className="quote-src">Rum surasi, 21-oyat</div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-photo">
+          <div className="inner">
+            <div className="photo-frame">
+              <img src="/couple-motion.jpg" alt="Ikromiddin va Muxsinaxon" />
             </div>
           </div>
         </section>
@@ -218,7 +227,7 @@ export default function Page() {
                 <span className="br">۞</span>
               </div>
               <h3>Nikoh kechasi</h3>
-              <div className="time">16:00</div>
+              <div className="time">18:00</div>
               <div className="note">Kechki bazm</div>
             </div>
           </div>
@@ -275,7 +284,7 @@ export default function Page() {
                 <div className="cd-lbl">Soniya</div>
               </div>
             </div>
-            <div className="cd-caption">To'yimizgacha sanoq boshlandi</div>
+            <div className="cd-caption">To'yimizgacha shuncha kun qoldi</div>
             <div className="cd-diamond">◆</div>
           </div>
         </section>
@@ -340,8 +349,21 @@ export default function Page() {
               <span className="orn">۞</span>
               <span className="line"></span>
             </div>
-            <div className="photo-frame wide">
-              <img src="/hands-wide.png" alt="Ikromiddin va Muxsinaxon" />
+            <div className="photo-grid">
+              <div className="photo-frame">
+                <img src="/couple-rings.jpg" alt="Ikromiddin va Muxsinaxon" />
+              </div>
+              <div className="photo-frame">
+                <img src="/hands-wide.png" alt="Ikromiddin va Muxsinaxon" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section-photo">
+          <div className="inner">
+            <div className="photo-frame">
+              <img src="/couple-walking.jpg" alt="Ikromiddin va Muxsinaxon" />
             </div>
           </div>
         </section>
@@ -543,9 +565,19 @@ export default function Page() {
           border-radius: 50%;
           border: 1px solid rgba(201, 167, 82, 0.4);
           background: var(--cream-2);
-          font-size: 16px;
           cursor: pointer;
           box-shadow: 0 4px 12px rgba(44, 31, 20, 0.1);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .mute-btn img {
+          width: 20px;
+          height: 20px;
+          transition: opacity 0.2s;
+        }
+        .mute-btn.is-muted img {
+          opacity: 0.3;
         }
         @keyframes pulse {
           0%,
@@ -603,6 +635,20 @@ export default function Page() {
           margin: 20px auto 0;
           border-radius: 12px;
           box-shadow: 0 12px 30px rgba(44, 31, 20, 0.12);
+        }
+        .photo-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+          margin-top: 20px;
+        }
+        .photo-grid .photo-frame {
+          aspect-ratio: 4 / 5;
+          border-radius: 10px;
+        }
+        .photo-grid .photo-frame img {
+          height: 100%;
+          object-fit: cover;
         }
 
         .quote-wrap {
